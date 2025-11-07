@@ -70,7 +70,7 @@ public class CarrinhoService {
 
 
     public Pedido obterCarrinho(Usuario usuario) {
-        return pedidoRepository.findByUsuarioAndItensIsNotEmpty(usuario).orElse(null);
+        return pedidoRepository.findByUsuarioAndFinalizadoFalse(usuario).orElse(null);
     }
 
     public void removerItem(Usuario usuario, Long idItem) {
