@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Autostore - Início</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ccc;
+        }
+        .navbar-brand {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav-item {
+            margin-left: 15px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+        }
+        .nav-link-button {
+             background: none;
+             border: none;
+             color: #333;
+             cursor: pointer;
+             font-size: 1em;
+             font-family: inherit;
+             padding: 0;
+        }
+        .container {
+            padding: 20px;
+        }
+
+        /* --- ESTILO ADICIONADO PARA O BOTÃO DE LOGIN --- */
+        .btn-login {
+            background-color: #007bff; /* Cor azul padrão */
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .btn-login:hover {
+            background-color: #0056b3; /* Azul mais escuro no hover */
+        }
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-brand">
+        <a th:href="@{/}" class="nav-link">Autostore</a>
+    </div>
+
+    <div class="navbar-nav">
+
+        <div sec:authorize="isAnonymous()">
+            <div class="nav-item">
+                <a class="btn-login" th:href="@{/login}">Login</a>
+            </div>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+            <div class="nav-item">
+                <span>Olá, <strong sec:authentication="principal.nome">Usuário</strong></span>
+            </div>
+
+            <div class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link" th:href="@{/admin/produtos}">Gerenciar Produtos</a>
+            </div>
+
+            <div class="nav-item">
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="nav-link-button">Sair</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <h2>Bem-vindo à nossa Loja de Produtos Automotivos!</h2>
+    <p>Aqui ficará o catálogo principal dos produtos.</p>
+</main>
+
+</body>
+</html>

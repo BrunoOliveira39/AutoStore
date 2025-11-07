@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autostore - Login</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: #222;
+        }
+        .message {
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        .message-error {
+            background-color: #fde8e8;
+            color: #9b1c1c;
+            border: 1px solid #f9c6c6;
+        }
+        .message-success {
+            background-color: #e8f5e9;
+            color: #1e6b26;
+            border: 1px solid #c8e6c9;
+        }
+        form div { margin-bottom: 1rem; }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.2);
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 0.85rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        button[type="submit"]:hover { background-color: #0056b3; }
+        .footer-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .footer-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Login</h1>
+
+    <div th:if="${param.error}" class="message message-error">
+        E-mail ou senha inválidos.
+    </div>
+    <div th:if="${param.logout}" class="message message-success">
+        Você foi desconectado.
+    </div>
+    <div th:if="${param.success}" class="message message-success">
+        Cadastro realizado com sucesso! Faça o login.
+    </div>
+
+    <form th:action="@{/perform_login}" method="post">
+        <div>
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required autofocus />
+        </div>
+        <div>
+            <label for="password">Senha:</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+        <div>
+            <button type="submit">Entrar</button>
+        </div>
+    </form>
+
+    <p class="footer-link">
+        Ainda não tem conta? <a th:href="@{/cadastro}">Cadastre-se</a>
+    </p>
+
+    <p class="footer-link" style="margin-top: 0.5rem; font-size: 0.85em;">
+        <a th:href="@{/}">Voltar para a Home</a>
+    </p>
+</div>
+
+</body>
+</html>

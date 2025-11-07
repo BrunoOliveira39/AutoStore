@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Meu Carrinho</title>
+</head>
+<body>
+
+<nav>
+    <div>
+        <a href="/home">Loja Spring</a>
+        <ul>
+            <li>
+                <a th:href="@{/carrinho}">Carrinho</a>
+            </li>
+            <li>
+                <span th:text="${nomeUsuario}">Usuário</span>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div>
+    <h2>Meu Carrinho</h2>
+
+    <div th:if="${pedido != null and pedido.itens != null and #lists.size(pedido.itens) > 0}">
+        <table>
+            <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Preço Unitário</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody th:each="item : ${pedido.itens}">
+            <tr>
+                <td th:text="${item.produto.nome}"></td>
+                <td th:text="${item.quantidade}"></td>
+                <td>R$ <span th:text="${item.produto.preco}"></span></td>
+                <td>R$ <span th:text="${item.subtotal}"></span></td>
+                <td>
+                    <a th:href="@{/carrinho/remover/{id}(id=${item.idItem})}">Remover</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div>
+            <h4>Total: R$ <span th:text="${pedido.total}"></span></h4>
+        </div>
+    </div>
+
+    <div th:if="${pedido == null or pedido.itens == null or #lists.size(pedido.itens) == 0}">
+        <p>Seu carrinho está vazio.</p>
+        <a href="/home">Voltar para produtos</a>
+    </div>
+</div>
+</body>
+</html>
